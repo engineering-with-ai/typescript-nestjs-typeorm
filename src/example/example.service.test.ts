@@ -23,20 +23,20 @@ describe("ExampleService", () => {
   beforeEach(async () => {
     mockRepository = {
       create: (dto: CreateExampleDto): Example =>
-        ({ ...dto, id: 1 }) as Example,
+        ({ ...dto, id: 1 }),
       save: async (entity: Example): Promise<Example> =>
         Promise.resolve(entity),
       find: async (): Promise<Example[]> =>
         Promise.resolve([
-          { id: 1, name: "example1" } as Example,
-          { id: 2, name: "example2" } as Example,
+          { id: 1, name: "example1" },
+          { id: 2, name: "example2" },
         ]),
       findOne: (options: {
         where: { id: number };
       }): Promise<Example | null> => {
         const id = options.where.id;
         return id === 1
-          ? Promise.resolve({ id: 1, name: "example1" } as Example)
+          ? Promise.resolve({ id: 1, name: "example1" })
           : Promise.resolve(null);
       },
       update: async (): Promise<UpdateResult> =>
